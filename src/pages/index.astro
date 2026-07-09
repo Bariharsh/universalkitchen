@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.svelte';
+import Hero from '../components/Hero.svelte';
+---
+
+<Layout>
+	<Navigation client:load />
+	<Hero client:load />
+	
+	<!-- Future Sections will go here -->
+	<div class="h-screen bg-bg-main" id="about"></div>
+</Layout>
