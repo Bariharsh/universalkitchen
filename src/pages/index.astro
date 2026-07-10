@@ -7,6 +7,7 @@ import Services from '../components/Services.svelte';
 import Gallery from '../components/Gallery.svelte';
 import BlogPreview from '../components/BlogPreview.svelte';
 import Footer from '../components/Footer.svelte';
+import CookieConsent from '../components/CookieConsent.svelte';
 ---
 
 <Layout>
@@ -17,4 +18,5 @@ import Footer from '../components/Footer.svelte';
 	<Gallery client:load />
 	<BlogPreview client:load />
 	<Footer client:load />
+	<CookieConsent client:only="svelte" />
 </Layout>
