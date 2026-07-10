@@ -1,7 +1,6 @@
 <script>
   import { onMount } from 'svelte';
   import { gsap } from 'gsap';
-  import { ChevronDown, Menu, X } from '@lucide/svelte';
 
   let isScrolled = false;
   let isMobileMenuOpen = false;
@@ -60,13 +59,13 @@
   };
 </script>
 
-<nav bind:this={navElement} class="fixed w-full z-50 transition-all duration-500 {isScrolled ? 'py-4 bg-white/95 backdrop-blur-md shadow-sm border-b border-wood-light/50' : 'py-6 bg-transparent'}">
+<nav bind:this={navElement} class="fixed w-full z-50 transition-all duration-500 {isScrolled ? 'py-4 bg-[#FDFBF7]/95 shadow-sm' : 'py-5 bg-[#FDFBF7]/80'} backdrop-blur-md border-b border-wood-dark/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center">
       <!-- Logo -->
       <div class="flex-shrink-0 flex items-center">
-        <a href="/" class="text-2xl font-bold font-serif tracking-wide transition-colors duration-500 {isScrolled ? 'text-wood-dark' : 'text-white'}">
-          Universal<span class="font-light italic {isScrolled ? 'text-text-main' : 'text-wood-light'}">Kitchen</span>
+        <a href="/" class="text-2xl font-bold font-serif tracking-wide text-wood-dark">
+          Universal<span class="font-light italic text-text-main">Kitchen</span>
         </a>
       </div>
 
@@ -76,12 +75,12 @@
           <div class="relative group">
             <a 
               href={link.href} 
-              class="magnetic inline-block px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-300 {isScrolled ? 'text-text-muted hover:text-wood-dark' : 'text-gray-200 hover:text-white'}"
+              class="magnetic inline-block px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-300 text-text-muted hover:text-wood-dark"
             >
               <span class="flex items-center gap-1">
                 {link.name}
                 {#if link.hasDropdown}
-                  <ChevronDown size={14} class="group-hover:rotate-180 transition-transform duration-300" />
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block transition-transform duration-300 group-hover:rotate-180"><path d="m6 9 6 6 6-6"/></svg>
                 {/if}
               </span>
             </a>
@@ -103,7 +102,7 @@
       <div class="hidden md:block">
         <a 
           href="#contact" 
-          class="inline-block px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 shadow-sm hover:shadow-md {isScrolled ? 'bg-wood-medium text-white hover:bg-wood-dark' : 'bg-white/10 backdrop-blur-sm border border-white/30 text-white hover:bg-white hover:text-text-main'}"
+          class="inline-block px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 shadow-sm hover:shadow-md bg-wood-dark text-white hover:bg-text-main"
         >
           Contact Us
         </a>
@@ -111,11 +110,11 @@
 
       <!-- Mobile menu button -->
       <div class="md:hidden flex items-center">
-        <button on:click={toggleMobileMenu} class="p-2 transition-colors {isScrolled ? 'text-text-main' : 'text-white'}">
+        <button on:click={toggleMobileMenu} class="p-2 transition-colors text-text-main">
           {#if isMobileMenuOpen}
-            <X size={24} />
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           {:else}
-            <Menu size={24} />
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           {/if}
         </button>
       </div>
@@ -136,7 +135,7 @@
       {/each}
       <a 
         href="#contact" 
-        class="bg-wood-medium text-white px-6 py-3 rounded-full text-center font-medium mt-4"
+        class="bg-wood-dark text-white px-6 py-3 rounded-full text-center font-medium mt-4 hover:bg-text-main transition-colors"
         on:click={() => isMobileMenuOpen = false}
       >
         Contact Us

@@ -3,20 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import Preloader from '../components/Preloader.svelte';
 import Navigation from '../components/Navigation.svelte';
 import Hero from '../components/Hero.svelte';
-import BrandMarquee from '../components/BrandMarquee.svelte';
 import Services from '../components/Services.svelte';
 import Gallery from '../components/Gallery.svelte';
-import Team from '../components/Team.svelte';
 import BlogPreview from '../components/BlogPreview.svelte';
+import Footer from '../components/Footer.svelte';
 ---
 
 <Layout>
 	<Preloader client:load />
 	<Navigation client:load />
 	<Hero client:load />
-	<BrandMarquee client:load />
 	<Services client:load />
 	<Gallery client:load />
-	<Team client:load />
 	<BlogPreview client:load />
+	<Footer client:load />
 </Layout>
