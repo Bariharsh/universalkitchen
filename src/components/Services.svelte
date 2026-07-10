@@ -14,7 +14,7 @@
     {
       title: "Modular Wardrobe",
       description: "Custom wardrobe systems designed to maximize space while reflecting your personal aesthetic.",
-      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1595526114101-9669dc60db79&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?q=80&w=800",
       link: "#architectural-wardrobes"
     }
   ];

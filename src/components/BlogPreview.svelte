@@ -16,7 +16,7 @@
       title: "Best Modular Kitchen Layouts for Small Spaces",
       date: "Nov 05, 2023",
       category: "Design",
-      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1600489000022-c2086d79f9d4&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=800",
       link: "#"
     },
     {

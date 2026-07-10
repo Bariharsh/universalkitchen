@@ -4,7 +4,7 @@
 
   const slides = [
     {
-      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1556910103-1c02745a872f&w=1920&q=80",
+      image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1920",
       subtitle: "01 // Signature Collection",
       title: "Architectural",
       titleItalic: "Kitchens",
@@ -18,7 +18,7 @@
       desc: "Clean lines and intelligent storage solutions that transform your home into a serene oasis of productivity."
     },
     {
-      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1595526114101-9669dc60db79&w=1920&q=80",
+      image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=1920",
       subtitle: "03 // Custom Storage",
       title: "Bespoke",
       titleItalic: "Wardrobes",

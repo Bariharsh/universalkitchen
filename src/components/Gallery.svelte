@@ -12,7 +12,7 @@
     },
     {
       title: "U-Shape Modular Kitchen",
-      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1556911220-e15b29be8c8f&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1556912173-3bb406ef7e77?q=80&w=800",
       span: "col-span-1"
     },
     {
