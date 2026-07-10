@@ -1,108 +1,118 @@
 <script>
-  import { Menu, X, ChevronDown } from '@lucide/svelte';
   import { onMount } from 'svelte';
-  import gsap from 'gsap';
+  import { gsap } from 'gsap';
+  import { ChevronDown, Menu, X } from '@lucide/svelte';
 
-  let isOpen = false;
   let isScrolled = false;
-  let servicesOpen = false;
+  let isMobileMenuOpen = false;
   let navElement;
 
-  function toggleMenu() {
-    isOpen = !isOpen;
-  }
-
-  function toggleServices() {
-    servicesOpen = !servicesOpen;
-  }
+  const navLinks = [
+    { name: 'Home', href: '/' },
+    { name: 'About Us', href: '#about' },
+    { name: 'Our Services', href: '#services', hasDropdown: true },
+    { name: 'Gallery', href: '#gallery' },
+    { name: 'Blog', href: '#blog' }
+  ];
 
   onMount(() => {
-    const handleScroll = () => {
-      isScrolled = window.scrollY > 50;
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    
-    // Magnetic effect on nav links
-    const links = document.querySelectorAll('.nav-link');
-    links.forEach(link => {
-      link.addEventListener('mousemove', (e) => {
-        const position = link.getBoundingClientRect();
-        const x = e.clientX - position.left - position.width / 2;
-        const y = e.clientY - position.top - position.height / 2;
-        
-        gsap.to(link, {
-          x: x * 0.3,
-          y: y * 0.3,
-          duration: 0.3,
-          ease: 'power2.out'
+    if (typeof window !== 'undefined') {
+      const handleScroll = () => {
+        isScrolled = window.scrollY > 50;
+      };
+      
+      window.addEventListener('scroll', handleScroll);
+      handleScroll(); // Check initial state
+
+      // Magnetic effect on nav links
+      const magneticElements = document.querySelectorAll('.magnetic');
+      
+      magneticElements.forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          
+          gsap.to(el, {
+            x: x * 0.4,
+            y: y * 0.4,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        });
+
+        el.addEventListener('mouseleave', () => {
+          gsap.to(el, {
+            x: 0,
+            y: 0,
+            duration: 0.7,
+            ease: 'elastic.out(1, 0.3)'
+          });
         });
       });
       
-      link.addEventListener('mouseleave', () => {
-        gsap.to(link, {
-          x: 0,
-          y: 0,
-          duration: 0.7,
-          ease: 'elastic.out(1, 0.3)'
-        });
-      });
-    });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
   });
+
+  const toggleMobileMenu = () => {
+    isMobileMenuOpen = !isMobileMenuOpen;
+  };
 </script>
 
-<nav 
-  bind:this={navElement}
-  class={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}
->
+<nav bind:this={navElement} class="fixed w-full z-50 transition-all duration-500 {isScrolled ? 'py-4 bg-white/95 backdrop-blur-md shadow-sm border-b border-wood-light/50' : 'py-6 bg-transparent'}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center">
       <!-- Logo -->
       <div class="flex-shrink-0 flex items-center">
-        <a href="/" class="text-2xl font-bold font-sans text-wood-dark tracking-tighter">
-          Universal<span class="text-text-main font-light">Kitchen</span>
+        <a href="/" class="text-2xl font-bold font-serif tracking-wide transition-colors duration-500 {isScrolled ? 'text-wood-dark' : 'text-white'}">
+          Universal<span class="font-light italic {isScrolled ? 'text-text-main' : 'text-wood-light'}">Kitchen</span>
         </a>
       </div>
 
       <!-- Desktop Menu -->
       <div class="hidden md:flex items-center space-x-8">
-        <a href="/" class="nav-link text-text-main hover:text-wood-dark transition-colors text-sm font-medium">Home</a>
-        <a href="#about" class="nav-link text-text-main hover:text-wood-dark transition-colors text-sm font-medium">About Us</a>
-        
-        <!-- Services Dropdown -->
-        <div class="relative group">
-          <button class="nav-link text-text-main hover:text-wood-dark transition-colors text-sm font-medium flex items-center gap-1">
-            Our Services
-            <ChevronDown size={14} />
-          </button>
-          
-          <div class="absolute left-0 mt-2 w-48 bg-white border border-wood-light/30 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-            <div class="py-2">
-              <a href="#modular-kitchen" class="block px-4 py-2 text-sm text-text-muted hover:bg-wood-light/20 hover:text-wood-dark transition-colors">Modular Kitchen</a>
-              <a href="#modular-wardrobe" class="block px-4 py-2 text-sm text-text-muted hover:bg-wood-light/20 hover:text-wood-dark transition-colors">Modular Wardrobe</a>
-            </div>
+        {#each navLinks as link}
+          <div class="relative group">
+            <a 
+              href={link.href} 
+              class="magnetic inline-block px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-300 {isScrolled ? 'text-text-muted hover:text-wood-dark' : 'text-gray-200 hover:text-white'}"
+            >
+              <span class="flex items-center gap-1">
+                {link.name}
+                {#if link.hasDropdown}
+                  <ChevronDown size={14} class="group-hover:rotate-180 transition-transform duration-300" />
+                {/if}
+              </span>
+            </a>
+            
+            <!-- Simple Dropdown Indicator -->
+            {#if link.hasDropdown}
+              <div class="absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 border border-wood-light/30">
+                <div class="py-2">
+                  <a href="#custom-kitchens" class="block px-4 py-2 text-sm text-text-muted hover:bg-wood-light/20 hover:text-wood-dark">Custom Kitchens</a>
+                  <a href="#architectural-wardrobes" class="block px-4 py-2 text-sm text-text-muted hover:bg-wood-light/20 hover:text-wood-dark">Architectural Wardrobes</a>
+                </div>
+              </div>
+            {/if}
           </div>
-        </div>
-        
-        <a href="#gallery" class="nav-link text-text-main hover:text-wood-dark transition-colors text-sm font-medium">Gallery</a>
-        <a href="#blog" class="nav-link text-text-main hover:text-wood-dark transition-colors text-sm font-medium">Blog</a>
+        {/each}
       </div>
 
-      <!-- Desktop CTA -->
-      <div class="hidden md:flex items-center">
-        <a href="#contact" class="px-6 py-2.5 bg-wood-dark text-white text-sm font-medium rounded-full hover:bg-text-main transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+      <!-- CTA Button -->
+      <div class="hidden md:block">
+        <a 
+          href="#contact" 
+          class="inline-block px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 shadow-sm hover:shadow-md {isScrolled ? 'bg-wood-medium text-white hover:bg-wood-dark' : 'bg-white/10 backdrop-blur-sm border border-white/30 text-white hover:bg-white hover:text-text-main'}"
+        >
           Contact Us
         </a>
       </div>
 
       <!-- Mobile menu button -->
       <div class="md:hidden flex items-center">
-        <button on:click={toggleMenu} class="text-text-main hover:text-wood-dark focus:outline-none p-2">
-          {#if isOpen}
+        <button on:click={toggleMobileMenu} class="p-2 transition-colors {isScrolled ? 'text-text-main' : 'text-white'}">
+          {#if isMobileMenuOpen}
             <X size={24} />
           {:else}
             <Menu size={24} />
@@ -112,29 +122,25 @@
     </div>
   </div>
 
-  <!-- Mobile Menu -->
-  {#if isOpen}
-    <div class="md:hidden bg-white border-t border-wood-light/20 shadow-lg absolute w-full">
-      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-        <a href="/" class="block px-3 py-2 text-base font-medium text-text-main hover:text-wood-dark hover:bg-wood-light/10 rounded-md">Home</a>
-        <a href="#about" class="block px-3 py-2 text-base font-medium text-text-main hover:text-wood-dark hover:bg-wood-light/10 rounded-md">About Us</a>
-        
-        <button on:click={toggleServices} class="w-full text-left px-3 py-2 text-base font-medium text-text-main hover:text-wood-dark hover:bg-wood-light/10 rounded-md flex justify-between items-center">
-          Our Services
-          <ChevronDown size={16} class={`transform transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
-        </button>
-        
-        {#if servicesOpen}
-          <div class="pl-6 space-y-1">
-            <a href="#modular-kitchen" class="block px-3 py-2 text-sm font-medium text-text-muted hover:text-wood-dark">Modular Kitchen</a>
-            <a href="#modular-wardrobe" class="block px-3 py-2 text-sm font-medium text-text-muted hover:text-wood-dark">Modular Wardrobe</a>
-          </div>
-        {/if}
-        
-        <a href="#gallery" class="block px-3 py-2 text-base font-medium text-text-main hover:text-wood-dark hover:bg-wood-light/10 rounded-md">Gallery</a>
-        <a href="#blog" class="block px-3 py-2 text-base font-medium text-text-main hover:text-wood-dark hover:bg-wood-light/10 rounded-md">Blog</a>
-        <a href="#contact" class="block px-3 py-2 text-base font-medium text-wood-dark font-bold hover:bg-wood-light/10 rounded-md">Contact Us</a>
-      </div>
+  <!-- Mobile Menu Panel -->
+  {#if isMobileMenuOpen}
+    <div class="md:hidden absolute top-full left-0 w-full bg-white shadow-lg border-b border-wood-light/50 py-4 px-4 flex flex-col space-y-4">
+      {#each navLinks as link}
+        <a 
+          href={link.href} 
+          class="text-text-main hover:text-wood-dark font-medium text-lg"
+          on:click={() => isMobileMenuOpen = false}
+        >
+          {link.name}
+        </a>
+      {/each}
+      <a 
+        href="#contact" 
+        class="bg-wood-medium text-white px-6 py-3 rounded-full text-center font-medium mt-4"
+        on:click={() => isMobileMenuOpen = false}
+      >
+        Contact Us
+      </a>
     </div>
   {/if}
 </nav>
