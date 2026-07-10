@@ -8,13 +8,13 @@
     {
       title: "Custom Kitchens",
       description: "Where culinary artistry meets architectural precision. We craft bespoke L-shape, U-shape, and linear kitchens tailored to the exact rhythm of your home and lifestyle.",
-      image: "https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=800&q=80",
+      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1556909212-d5b604d0c90d&w=800&q=80",
       link: "#modular-kitchen"
     },
     {
       title: "Modular Wardrobe",
       description: "Custom wardrobe systems designed to maximize space while reflecting your personal aesthetic.",
-      image: "https://images.unsplash.com/photo-1595526114101-9669dc60db79?w=800&q=80",
+      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1595526114101-9669dc60db79&w=800&q=80",
       link: "#architectural-wardrobes"
     }
   ];

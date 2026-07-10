@@ -59,13 +59,13 @@
   };
 </script>
 
-<nav bind:this={navElement} class="fixed w-full z-50 transition-all duration-500 {isScrolled ? 'py-4 bg-[#FDFBF7]/95 shadow-sm' : 'py-5 bg-[#FDFBF7]/80'} backdrop-blur-md border-b border-wood-dark/10">
+<nav bind:this={navElement} class="fixed w-full z-50 transition-all duration-500 {isScrolled ? 'py-4 bg-[#FDFBF7]/95 shadow-sm border-wood-dark/10' : 'py-6 bg-transparent border-transparent'} backdrop-blur-md border-b">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center">
       <!-- Logo -->
       <div class="flex-shrink-0 flex items-center">
-        <a href="/" class="text-2xl font-bold font-serif tracking-wide text-wood-dark">
-          Universal<span class="font-light italic text-text-main">Kitchen</span>
+        <a href="/" class="text-2xl font-bold font-serif tracking-wide transition-colors {isScrolled ? 'text-wood-dark' : 'text-white'}">
+          Universal<span class="font-light italic {isScrolled ? 'text-text-main' : 'text-white/80'}">Kitchen</span>
         </a>
       </div>
 
@@ -75,7 +75,7 @@
           <div class="relative group">
             <a 
               href={link.href} 
-              class="magnetic inline-block px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-300 text-text-muted hover:text-wood-dark"
+              class="magnetic inline-block px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-300 {isScrolled ? 'text-text-muted hover:text-wood-dark' : 'text-white/80 hover:text-white'}"
             >
               <span class="flex items-center gap-1">
                 {link.name}
@@ -102,7 +102,7 @@
       <div class="hidden md:block">
         <a 
           href="#contact" 
-          class="inline-block px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 shadow-sm hover:shadow-md bg-wood-dark text-white hover:bg-text-main"
+          class="inline-block px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 shadow-sm hover:shadow-md {isScrolled ? 'bg-wood-dark text-white hover:bg-text-main' : 'bg-white text-black hover:bg-white/90'}"
         >
           Contact Us
         </a>
@@ -110,7 +110,7 @@
 
       <!-- Mobile menu button -->
       <div class="md:hidden flex items-center">
-        <button on:click={toggleMobileMenu} class="p-2 transition-colors text-text-main">
+        <button on:click={toggleMobileMenu} class="p-2 transition-colors {isScrolled ? 'text-text-main' : 'text-white'}">
           {#if isMobileMenuOpen}
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           {:else}

@@ -9,21 +9,21 @@
       title: "Maintaining Your Modular Kitchen: A Complete Guide",
       date: "Oct 12, 2023",
       category: "Maintenance",
-      image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80",
+      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1584622650111-993a426fbf0a&w=800&q=80",
       link: "#"
     },
     {
       title: "Best Modular Kitchen Layouts for Small Spaces",
       date: "Nov 05, 2023",
       category: "Design",
-      image: "https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=800&q=80",
+      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1600489000022-c2086d79f9d4&w=800&q=80",
       link: "#"
     },
     {
       title: "The Future of Cooking in Kerala: Smart Kitchens",
       date: "Dec 18, 2023",
       category: "Trends",
-      image: "https://images.unsplash.com/photo-1556910103-1c02745a872f?w=800&q=80",
+      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1556910103-1c02745a872f&w=800&q=80",
       link: "#"
     }
   ];

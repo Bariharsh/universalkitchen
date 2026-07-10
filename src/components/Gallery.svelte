@@ -7,17 +7,17 @@
   const galleryItems = [
     {
       title: "L-Shape Modular Kitchen",
-      image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80",
+      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1600566752355-35792bedcfea&w=800&q=80",
       span: "col-span-1 md:col-span-2 row-span-2"
     },
     {
       title: "U-Shape Modular Kitchen",
-      image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&q=80",
+      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1556911220-e15b29be8c8f&w=800&q=80",
       span: "col-span-1"
     },
     {
       title: "I-Shape / Straight Kitchen",
-      image: "https://images.unsplash.com/photo-1556912173-3bb406ef7e77?w=800&q=80",
+      image: "https://wsrv.nl/?url=images.unsplash.com/photo-1556912173-3bb406ef7e77&w=800&q=80",
       span: "col-span-1"
     }
   ];
